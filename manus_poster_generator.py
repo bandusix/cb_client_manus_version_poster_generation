@@ -125,6 +125,15 @@ def generate_poster(icon_url, brand_text, main_text, cta_url, cta_text, poster_u
     # 如果有指定 theme_color，尝试匹配（简单的通过字符串查找，如果需要更复杂的可以另写逻辑）
     # 如果没有指定，则随机选择一个配色方案
     selected_palette = random.choice(color_palettes)
+    if theme_color:
+        for palette in color_palettes:
+            if palette[0].upper() == theme_color.upper():
+                selected_palette = palette
+                break
+        else:
+            # 如果没找到，就把传进来的颜色作为 base 和 top
+            selected_palette = (theme_color, theme_color)
+            
     base_color, top_color = selected_palette
     
     # 1. 创建渐变背景
